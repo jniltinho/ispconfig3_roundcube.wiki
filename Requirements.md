@@ -3,7 +3,7 @@
 * Roundcube 0.8+
 * ISPConfig 3.0.5+
 * ISPConfig 3 remote user
-* Subversion
+* Subversion or Github
 
 ## Remote user permissions
 
@@ -63,7 +63,7 @@
 
 ### Account
 
-* The setting $rcmail_config['identities_level'] needs to be 0 or 2 so that identity drop list can work
+* The setting `$rcmail_config['identities_level']` needs to be 0 or 2 so that identity drop list can work
 
 ### Autoreply
 
@@ -71,4 +71,4 @@
 
 ### Autoselet
 
-* The setting $rcmail_config['default_host'] needs to be '' (empty)
+* The setting `$rcmail_config['default_host']` needs to be '' (empty)
