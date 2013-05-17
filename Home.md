@@ -1,0 +1,1 @@
+Every documentation is found under [Pages](https://github.com/w2c/ispconfig3_roundcube/wiki/_pages)
