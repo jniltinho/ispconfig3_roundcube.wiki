@@ -20,6 +20,9 @@
 **Q:** After I installed all plugins, I can't login.    
 **A:** The autoselect feature is probably activated and the $rcmail_config['default_host'] is not empty. Please refer to step 6 of the install instructions.
 
+**Q:** The save button can't be clicked   
+**A:** The Jquery Plugin is not in the plugins list or it is after the ispconfig plugins. Please refer to step 6 of the install instructions.
+
 **Q:** After I installed all plugins, I get "Invalid Server Name".    
 **A:** The autoselect feature is probably activated and is not correctly configured. If you don't need the plugin, do not activate it.
 
