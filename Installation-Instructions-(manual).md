@@ -34,7 +34,7 @@ cd plugins
 </pre>
 Don't forget the "." (period) at the end of the second command, or it could be creating a directory called "/trunk/". Obviously, this is not what we want.
 <pre>
-svn co http://svn.web-wack.at/svn/ispconfig3_roundcube/trunk/ .
+svn co https://github.com/w2c/ispconfig3_roundcube/trunk/ .
 </pre>
 
 ### update per SVN
