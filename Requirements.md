@@ -69,6 +69,6 @@
 
 * activated jquerui plugin from Roundcube 0.8 for autoreply plugin
 
-### Autoselet
+### Autoselect
 
 * The setting `$rcmail_config['default_host']` needs to be '' (empty)
