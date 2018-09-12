@@ -3,7 +3,7 @@
 * Roundcube 0.8+
 * ISPConfig 3.0.5+
 * ISPConfig 3 remote user
-* Subversion or Github
+* Subversion or Git
 
 ## Remote user permissions
 
@@ -15,6 +15,7 @@
 
 * Client functions
 * Mail user functions
+* Server functions
 
 ### Autoselect
 
@@ -38,11 +39,13 @@
 
 * Client functions
 * Mail user functions
+* Server functions
 
 ### Password
 
 * Client functions
 * Mail user functions
+* Server functions
 
 ### Spam
 
@@ -50,6 +53,7 @@
 * Mail user functions
 * Mail spamfilter user functions
 * Mail spamfilter policy functions
+* Server functions
 
 ### White-/Blacklist
 
@@ -63,7 +67,7 @@
 
 ### Account
 
-* The setting `$rcmail_config['identities_level']` needs to be 0 or 2 so that identity drop list can work
+* The setting `$config['identities_level']` needs to be 0 or 2 so that identity drop list can work
 
 ### Autoreply
 
@@ -71,4 +75,4 @@
 
 ### Autoselect
 
-* The setting `$rcmail_config['default_host']` needs to be '' (empty)
+* The setting `$config['default_host']` needs to be '' (empty)
