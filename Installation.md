@@ -61,7 +61,7 @@ svn up .
 ### Install from archive
 
 Download the most recent version from: [https://github.com/w2c/ispconfig3_roundcube/archive/master.zip](https://github.com/w2c/ispconfig3_roundcube/archive/master.zip)  
-Extract the plugin folders from the zip file to the `plugins` directory of your Roundcube installation.
+Extract the content of the `ispconfig3_roundcube-master` folder from the ZIP file to the `plugins` directory of your Roundcube installation.
 
 ## Step 4
 
