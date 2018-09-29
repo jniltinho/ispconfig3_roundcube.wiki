@@ -3,9 +3,9 @@
 * Roundcube 0.8+
 * ISPConfig 3.0.5+
 * ISPConfig 3 remote user
-* Subversion or Git
+* Git or Subversion
 
-## Remote user permissions
+## Remote User Permissions
 
 ### Account
 
@@ -63,16 +63,16 @@
 * Mail spamfilter whitelist functions
 * Mail spamfilter blacklist functions
 
-## Additional plugin requirements
+## Additional Requirements
 
-### Account
+### Plugin: Account
 
-* The setting `$config['identities_level']` needs to be 0 or 2 so that identity drop list can work
+* The setting `$config['identities_level']` needs to be 0 or 2 so that the identity drop list can work
 
-### Autoreply
+### Plugins: Autoreply & Password
 
-* activated jquerui plugin from Roundcube 0.8 for autoreply plugin
+* Activated `jquerui` plugin
 
-### Autoselect
+### Plugin: Autoselect
 
 * The setting `$config['default_host']` needs to be '' (empty)
