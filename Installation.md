@@ -2,13 +2,13 @@ Assuming you have already installed Roundcube and ISPConfig 3, follow the instru
 
 ## Step 1
 
-- Make sure you are using the latest stable ISPconfig.
+- Make sure you are using the latest stable ISPConfig.
 - Make sure you are using the latest stable Roundcube.
 - Read the requirements: [Requirements](https://github.com/w2c/ispconfig3_roundcube/wiki/Requirements)
 
 ## Step 2
 
-Go to your ISPconfig panel and add a new remote user. (Tab "System" > "Remote Users")
+Go to your ISPConfig panel and add a new remote user: Tab "System" > "Remote Users"
 
 Tick:
 * Client functions
@@ -61,7 +61,7 @@ svn up .
 ### Install from archive
 
 Download the most recent version from: [https://github.com/w2c/ispconfig3_roundcube/archive/master.zip](https://github.com/w2c/ispconfig3_roundcube/archive/master.zip)  
-Extract the content of the `ispconfig3_roundcube-master` folder from the ZIP file to the `plugins` directory of your Roundcube installation.
+Extract the content of the `ispconfig3_roundcube-master` folder in the ZIP file to the `plugins` directory of your Roundcube installation.
 
 ## Step 4
 
@@ -73,21 +73,21 @@ In the newly created config file (`./ispconfig3_account/config/config.inc.php`) 
 ```php
 $config['remote_soap_user'] = '{REMOTE USERNAME}';
 $config['remote_soap_pass'] = '{REMOTE PASSWORD}';
-$config['soap_url'] = 'http://{YOUR SERVER}:8080/remote/';
+$config['soap_url'] = 'https://{YOUR SERVER}:8080/remote/';
+$config['soap_validate_cert'] = true;
 ```
 
-Change the port (set to "8080" by default) if necessary and please note that when using TLS to access the ISPconfig panel, use "https://" instead of "http://".
+Change the port (set to "8080" by default) if necessary. If your ISPConfig installation is using a self-signed server certificate (= not issued by a public CA, such as Letsencrypt), you might have to set `soap_validate_cert` to `false`. Otherwise, if the certificate is not trusted, you will see the error message "_Soap Error: Could not connect to host_".
 
-For example, if your username is "Santa", your password is "Claus", your server's domain is "christmas.com" (or you can use an IP address). If your ISPconfig panel can be accessed via port 1111 and you are not using TLS, your configuration would be:
+For example, if your username is "Santa", your password is "Claus", your server's domain is "christmas.com" (or you can use an IP address). If your ISPConfig panel can be accessed via port 1111 and you are using TLS with a trusted certificate, your configuration would be:
 ```php
 $config['remote_soap_user'] = 'Santa';
 $config['remote_soap_pass'] = 'Claus';
-$config['soap_url'] = 'http://christmas.com:1111/remote/';
+$config['soap_url'] = 'https://christmas.com:1111/remote/';
+$config['soap_validate_cert'] = true;
 ```
 
 ## Step 6
-
-**!! If you are just using one server for mail, don't use the autoselect plugin !!**
 
 In the config file of Roundcube look for this line:
 ```php
@@ -95,20 +95,21 @@ In the config file of Roundcube look for this line:
 $config['plugins'] = array();
 ```
 
-If there are already other plugins, add the following to the array:
+If there are already plugins listed, add the following to the array:
 ```php
 , "jqueryui", "ispconfig3_account", "ispconfig3_autoreply", "ispconfig3_autoselect", "ispconfig3_pass", "ispconfig3_spam", "ispconfig3_fetchmail", "ispconfig3_filter", "ispconfig3_forward", "ispconfig3_wblist"
 ```
 
-**!! The `jqueryui` plugin has to be listed before the ISPConfig 3 plugins within the array !!**
+**!! The `jqueryui` plugin has to be listed prior to the ISPConfig3 plugins !!**
+**!! If you are just using one server for mail, do not activate the `autoselect` plugin !!**
 
-Otherwise, replace it with the following:
+Otherwise, if there are no plugins yet, replace the line with the following:
 ```php
 // List of active plugins (in plugins/ directory)
-$config['plugins'] = array("jqueryui","ispconfig3_account", "ispconfig3_autoreply", "ispconfig3_autoselect", "ispconfig3_pass", "ispconfig3_spam", "ispconfig3_fetchmail", "ispconfig3_filter", "ispconfig3_forward", "ispconfig3_wblist");
+$config['plugins'] = array("jqueryui", "ispconfig3_account", "ispconfig3_autoreply", "ispconfig3_autoselect", "ispconfig3_pass", "ispconfig3_spam", "ispconfig3_fetchmail", "ispconfig3_filter", "ispconfig3_forward", "ispconfig3_wblist");
 ```
 
-Any plugins you want to be disabled are to be removed from this line. For instance, if you do not wish to have "ispconfig3_pass" (password changer) enabled, you have to remove it from the list. It would then look like this:
+Any plugins you want to be inactive, have to be removed from this line. For instance, if you do not wish to have "_ispconfig3_pass_" (password changer) enabled, you have to omit it. The entire line would then look like this:
 ```php
 // List of active plugins (in plugins/ directory)
 $config['plugins'] = array("jqueryui", "ispconfig3_account", "ispconfig3_autoreply", "ispconfig3_autoselect", "ispconfig3_spam", "ispconfig3_fetchmail", "ispconfig3_filter", "ispconfig3_forward", "ispconfig3_wblist");
@@ -116,6 +117,6 @@ $config['plugins'] = array("jqueryui", "ispconfig3_account", "ispconfig3_autorep
 
 ## Step 7
 
-A new tab ("Accounts") should now be visible on your settings page in Roundcube, displaying all plugins enabled in step 6.
+A new tab named "Accounts" should now be visible on your settings page in Roundcube, displaying all plugins enabled in step 6.
 
 PS: If you encounter any issue, look here: [Troubleshooting / FAQ](https://github.com/w2c/ispconfig3_roundcube/wiki/Troubleshooting---FAQ)
