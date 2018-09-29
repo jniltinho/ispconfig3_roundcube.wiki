@@ -1,47 +1,55 @@
-## (SOAP, Roundcube) Errors
-**Q:** I get an error "Soap Error: DTD Not Supported".    
-**A:** Your soap url is set wrong. Please refer to steps 5 of the install instructions.
+## SOAP Errors
 
-**Q:** I get an error "Soap Error: you do not have permission to access this function roundcube" when using the plugins.    
-**A:** You probably haven't configured the permissions for the remote ISPconfig user yet. Please refer to steps 2 of the install instructions.
+**Q:** I get the error "_Soap Error: Could not connect to host_".  
+**A:** Ensure you have created and filled `./ispconfig3_account/config/config.inc.php` with valid credentials. If your ISPConfig installation uses a self-signed certificate, set the `soap_validate_cert` option to `false`.
 
-**Q:** I get an error "Soap Error : The login failed, username and password was wrong" when using the plugins.    
-**A:** You probably haven't configured the permissions for the remote ISPconfig user yet. Please refer to step 2 of the install instructions.
+**Q:** I get the error "_Soap Error: DTD Not Supported_".    
+**A:** Your SOAP url is wrong. Please refer to [step 5](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-5) of the install instructions.
 
-**Q:** I get an error "Soap Error: fetching http headers"    
-**A:** This happens when the plugins are trying to reach your interface under http but you have it run it under https. So just change it in the config file.
+**Q:** I get the error "_Soap Error: you do not have permission to access this function roundcube_" when using the plugins.    
+**A:** You probably haven't configured the permissions for the remote ISPConfig user yet. Please refer to [step 2](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-2) of the install instructions.
 
-**Q:** I'm getting an error "Soap Error: No user with username <yourusername> found." when applying settings using the plugins.    
-**A:** Your remote user doesn't exist. Please refer to step 2 of the install instructions.
+**Q:** I get the error "_Soap Error : The login failed, username and password was wrong_" when using the plugins.    
+**A:** You probably haven't configured the permissions for the remote ISPConfig user yet. Please refer to [step 2](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-2) of the install instructions.
 
-**Q:** I get an error "SERVICE CURRENTLY NOT AVAILABLE! Error No. [524]" when using the plugins.    
-**A:** There's a plugin enabled that is not available, please refer to step 8 of the instructions and check if only available plugins are in the array. If neccessary, delete any entries that are not available in your /plugins/ directory.
+**Q:** I get the error "_Soap Error: fetching http headers_"    
+**A:** This happens when the plugins are trying to reach your interface via http but you have it run it under https. So just change it in the config file.
 
-**Q:** After I installed all plugins, I can't login.    
-**A:** The autoselect feature is probably activated and the $rcmail_config['default_host'] is not empty. Please refer to step 6 of the install instructions.
+**Q:** I'm getting the error "_Soap Error: No user with username <yourusername> found._" when applying settings using the plugins.    
+**A:** Your remote user doesn't exist. Please refer to [step 2](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-2) of the install instructions.
 
-**Q:** The save button can't be clicked   
-**A:** The Jquery Plugin is not in the plugins list or it is after the ispconfig plugins. Please refer to step 6 of the install instructions.
+## Roundcube Errors
 
-**Q:** After I installed all plugins, I get "Invalid Server Name".    
-**A:** The autoselect feature is probably activated and is not correctly configured. If you don't need the plugin, do not activate it.
+**Q:** I get the error "_SERVICE CURRENTLY NOT AVAILABLE! Error No. [524]_" when using the plugins.    
+**A:** There is a plugin enabled which is not available. Please refer to [step 8](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-8) of the instructions and check if only available plugins are listed in the array. If neccessary, delete any entries that are not present in your `/plugins/` directory.
+
+**Q:** After I have installed all plugins, I cannot login.    
+**A:** The `autoselect` feature is probably activated and the `$config['default_host']` setting is not empty. Please refer to [step 6](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-6) of the install instructions.
+
+**Q:** The "Save" button cannot be clicked.   
+**A:** The `jqueryui` plugin is not in the plugins list or it is listed *after* the ISPConfig plugins. Please refer to [step 6](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-6) of the install instructions.
+
+**Q:** After I have installed all plugins, I get "_Invalid Server Name_".    
+**A:** The `autoselect` feature is probably activated and is not correctly configured. If you do not need the plugin, do not activate it.
 
 **Q:** The plugins are looking weird (left side huge, right side small).    
-**A:** You forgot to activate the jqueryui plugin, it hast to be before the ispconfig3 plugins in the plugin list.
+**A:** You forgot to activate the `jqueryui` plugin. It has to be listed prior to the ISPConfig3 plugins in the plugin list.
 
 ## Subversion (SVN)
-**Q:** The SVN command co and up won't work for me.    
-**A:** Try using the SVN commands checkout and update instead of co and up respectively.
+
+**Q:** The SVN commands `co` and `up` will not work for me.    
+**A:** Try using the SVN commands `checkout` and `update` instead of `co` and `up` respectively.
 
 **Q:** SVN is not creating any folders.    
-**A:** Check if the issued SVN command ends with a ".". Refer to step 4 of the install instructions.
+**A:** Check if the issued SVN command ends with a ".". Refer to [step 4](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-4) of the install instructions.
 
 ## Other
-**Q:** After I changed some settings using the plugins, changes don't immediately take effect.    
-**A:** ISPConfig3 is using a Cronjob which runs every minute. So every change; password, autoreply, spamfilter, etc. takes effect after 1 min.
+
+**Q:** After I changed some settings using the plugins, changes do not take effect immediately.    
+**A:** ISPConfig3 is using a cronjob which runs every minute. So every change; password, autoreply, spamfilter, etc. comes into effect after 1 min.
 
 **Q:** Can I make a function/plugin request?    
-**A:** Feel free to do so. Please leave your comments/request in the forum.
+**A:** Feel free to do so. Please leave your comments / requests.
 
 **Q:** Do you guys get paid for all this?    
-**A:** Erm... No... just enjoy... Thanks would be nice. (Especially to Horfic since he did all the hard work... I just get to write about it :D)
+**A:** Erm... No... just enjoy... Thanks would be nice.
