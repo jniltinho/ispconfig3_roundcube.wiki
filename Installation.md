@@ -18,7 +18,6 @@ Tick:
 * Mail alias functions
 * Mail forward functions
 * Mail fetchmail functions
-* Mail user filter functions
 * Mail spamfilter user functions
 * Mail spamfilter policy functions
 * Mail spamfilter whitelist functions
