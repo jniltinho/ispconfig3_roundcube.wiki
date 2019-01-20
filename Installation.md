@@ -70,6 +70,7 @@ Copy the file `./ispconfig3_account/config/config.inc.php.dist` to `./ispconfig3
 
 In the newly created config file (`./ispconfig3_account/config/config.inc.php`) replace the sample values with your individual settings:
 ```php
+$config['identity_limit'] = false;
 $config['remote_soap_user'] = '{REMOTE USERNAME}';
 $config['remote_soap_pass'] = '{REMOTE PASSWORD}';
 $config['soap_url'] = 'https://{YOUR SERVER}:8080/remote/';
@@ -80,6 +81,7 @@ Change the port (set to "8080" by default) if necessary. If your ISPConfig insta
 
 For example, if your username is "Santa", your password is "Claus", your server's domain is "christmas.com" (or you can use an IP address). If your ISPConfig panel can be accessed via port 1111 and you are using TLS with a trusted certificate, your configuration would be:
 ```php
+$config['identity_limit'] = false;
 $config['remote_soap_user'] = 'Santa';
 $config['remote_soap_pass'] = 'Claus';
 $config['soap_url'] = 'https://christmas.com:1111/remote/';
