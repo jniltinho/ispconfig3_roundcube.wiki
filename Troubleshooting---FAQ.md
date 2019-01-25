@@ -45,6 +45,9 @@
 
 ## Other
 
+**Q:** Account do not show in settings page after plugin install.    
+**A:** Move all subfolders from /plugins/ispconfig3_roundcube-master directly to /plugins/.
+
 **Q:** After I changed some settings using the plugins, changes do not take effect immediately.    
 **A:** ISPConfig3 is using a cronjob which runs every minute. So every change; password, autoreply, spamfilter, etc. comes into effect after 1 min.
 
