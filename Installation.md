@@ -10,7 +10,7 @@ Assuming you have already installed Roundcube and ISPConfig 3, follow the instru
 
 Go to your ISPConfig panel and add a new remote user: Tab "System" > "Remote Users"
 
-Tick:
+Tick the checkbox **Remote Access** and activate the following functions:
 * Client functions
 * Server functions
 * Mail user functions
