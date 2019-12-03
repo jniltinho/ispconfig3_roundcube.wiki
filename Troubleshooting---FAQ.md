@@ -1,7 +1,7 @@
 ## SOAP Errors
 
 **Q:** I get the error "_Soap Error: Could not connect to host_".  
-**A:** Ensure you have created and filled `./ispconfig3_account/config/config.inc.php` with valid credentials. If your ISPConfig installation uses a self-signed certificate, set the `soap_validate_cert` option to `false`.
+**A:** Ensure you have created and filled `./ispconfig3_account/config/config.inc.php` with valid credentials. If your ISPConfig installation uses a self-signed certificate, set the `soap_validate_cert` option to `false`. If use are using a CA-issued certificate and see this error, make sure, the variable `curl.cainfo` in your `php.ini` points to a valid list of trust anchors (see [here](https://wpquark.com/kb/misc/server-management/fixing-curl-ssl-connection-issue-php-ini/) for more info).
 
 **Q:** I get the error "_Soap Error: DTD Not Supported_".    
 **A:** Your SOAP url is wrong. Please refer to [step 5](https://github.com/w2c/ispconfig3_roundcube/wiki/Installation#step-5) of the install instructions.
