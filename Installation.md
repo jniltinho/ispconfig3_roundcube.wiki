@@ -1,6 +1,11 @@
 Assuming you have already installed Roundcube and ISPConfig 3, follow the instructions below. If not, please download and install Roundcube from http://www.roundcube.net/ and ISPConfig 3 from http://www.ispconfig.org/.
 
-*** You might have to install your ssl certificate into the debian certificate store for the plugins to work, please see the installation steps at: https://www.howtoforge.com/tutorial/roundcube-installation-on-debian-8-jessie/#installation-of-the-ispconfig-roundcube-plugin-optional ***
+***
+
+
+!!! You might have to install your ssl certificate into the debian certificate store for the plugins to work, please see the installation steps at: https://www.howtoforge.com/tutorial/roundcube-installation-on-debian-8-jessie/#installation-of-the-ispconfig-roundcube-plugin-optional !!!
+
+***
 
 ## Step 1
 
