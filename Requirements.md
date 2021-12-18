@@ -4,7 +4,7 @@
 * ISPConfig 3.0.5+
 * ISPConfig 3 remote user
 * Git or Subversion
-* PHP SOAP extension (on Debian, e.g.,: `apt install php7.4-soap`)
+* PHP SOAP extension (on Debian, e.g. `apt install php7.4-soap`)
 
 ## Remote User Permissions
 
