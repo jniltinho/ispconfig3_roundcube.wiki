@@ -2,7 +2,7 @@
 
 - Make sure you are using the latest stable ISPConfig.
 - Make sure you are using the latest stable Roundcube.
-- Read the requirements: [Requirements](https://github.com/w2c/ispconfig3_roundcube/wiki/Requirements)
+- Read and fulfil the prerequisites: [System Requirements](https://github.com/w2c/ispconfig3_roundcube/wiki/System-Requirements)
 
 ## Step 2: Configuration of ISPConfig
 
