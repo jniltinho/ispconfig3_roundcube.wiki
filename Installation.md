@@ -1,19 +1,10 @@
-Assuming you have already installed Roundcube and ISPConfig 3, follow the instructions below. If not, please download and install Roundcube from http://www.roundcube.net/ and ISPConfig 3 from http://www.ispconfig.org/.
-
-***
-
-
-!!! You might have to install your ssl certificate into the debian certificate store for the plugins to work, please see the installation steps at: https://www.howtoforge.com/tutorial/roundcube-installation-on-debian-8-jessie/#installation-of-the-ispconfig-roundcube-plugin-optional !!!
-
-***
-
-## Step 1
+## Step 1: Prerequisites
 
 - Make sure you are using the latest stable ISPConfig.
 - Make sure you are using the latest stable Roundcube.
 - Read the requirements: [Requirements](https://github.com/w2c/ispconfig3_roundcube/wiki/Requirements)
 
-## Step 2
+## Step 2: Configuration of ISPConfig
 
 Go to your ISPConfig panel and add a new remote user: Tab "System" > "Remote Users"
 
@@ -30,11 +21,11 @@ Tick the checkbox **Remote Access** and activate the following functions:
 * Mail spamfilter whitelist functions
 * Mail spamfilter blacklist functions
 
-## Step 3
+## Step 3: Setup of ispconfig3_roundcube
 
-Download the latest plugin package for Roundcube. You can either install the files from a ZIP archive or use a version management system, such as Git or Subversion (SVN). Using Git or SVN seems favorable since they feature commands to easily update the plugin package.
+Download the latest plugin package for Roundcube, either via ZIP archive or use a version management system like Git.
 
-As a starting point for any variant, make sure you are located in the Roundcube root directory before executing the listed commands. Also, make sure not to miss the trailing '.' (period) when copying the commands. It causes the plugin folders to be fetched to the current directory (and omits the creation of an undesired extra folder).
+As a starting point for either option, make sure you are located in the Roundcube root directory before executing the listed commands. Also, make sure not to miss the trailing '.' (period) when copying the commands. It causes the plugin folders to be fetched to the current directory (and omits the creation of an undesired extra folder).
 
 ### Install via Git 
 
@@ -50,30 +41,16 @@ cd plugins
 git pull origin master
 ```
 
-### Install via Subversion (SVN)
-
-```bash
-cd plugins
-svn co https://github.com/w2c/ispconfig3_roundcube/trunk/ .
-```
-
-### Update via Subversion (SVN)
-
-```bash
-cd plugins
-svn up .
-```
-
 ### Install from archive
 
 Download the most recent version from: [https://github.com/w2c/ispconfig3_roundcube/archive/master.zip](https://github.com/w2c/ispconfig3_roundcube/archive/master.zip)  
 Extract the content of the `ispconfig3_roundcube-master` folder in the ZIP file to the `plugins` directory of your Roundcube installation.
 
-## Step 4
+## Step 4: First-time setup
 
 Copy the file `./ispconfig3_account/config/config.inc.php.dist` to `./ispconfig3_account/config/config.inc.php`.
 
-## Step 5
+## Step 5: Configuration of ispconfig3_roundcube
 
 In the newly created config file (`./ispconfig3_account/config/config.inc.php`) replace the sample values with your individual settings:
 ```php
@@ -84,9 +61,22 @@ $config['soap_url'] = 'https://{YOUR SERVER}:8080/remote/';
 $config['soap_validate_cert'] = true;
 ```
 
-Change the port (set to "8080" by default) if necessary. If your ISPConfig installation is using a self-signed server certificate (= not issued by a public CA, such as Letsencrypt), you might have to set `soap_validate_cert` to `false`. Otherwise, if the certificate is not trusted, you will see the error message "_Soap Error: Could not connect to host_".
+* Also change the port, if necessary
+* If your ISPConfig installation is using a self-signed server certificate (= not issued by a public CA, such as Letsencrypt), you might have to set `soap_validate_cert` to `false`. Otherwise, if the certificate is not trusted, you will see the error message "_Soap Error: Could not connect to host_".
+* An alternative solution is to make the system trust the self-signed TLS certificate by adding it to the system trust store:
+```bash
+cp /usr/local/ispconfig/interface/ssl/ispserver.crt /usr/local/share/ca-certificates/
+update-ca-certificates
+```
+  * Now edit your `php.ini` and set the trust anchor, e.g.:
+```bash
+nano /etc/php/7.4/fpm/php.ini
+```
+ * Scroll down to the `[openssl]` block and set `openssl.cafile=/etc/ssl/certs/ca-certificates.crt`
 
-For example, if your username is "Santa", your password is "Claus", your server's domain is "christmas.com" (or you can use an IP address). If your ISPConfig panel can be accessed via port 1111 and you are using TLS with a trusted certificate, your configuration would be:
+### Example
+
+Let's assume your username is "Santa", your password is "Claus" and your server's domain is "christmas.com" (or an IP address). If your ISPConfig panel can be accessed via port 1111 and you are using TLS with a trusted certificate, your configuration would be:
 ```php
 $config['identity_limit'] = false;
 $config['remote_soap_user'] = 'Santa';
@@ -95,7 +85,7 @@ $config['soap_url'] = 'https://christmas.com:1111/remote/';
 $config['soap_validate_cert'] = true;
 ```
 
-## Step 6
+## Step 6: Configuration of Roundcube
 
 In the config file of Roundcube look for this line:
 ```php
@@ -123,7 +113,7 @@ Any plugins you want to be inactive, have to be removed from this line. For inst
 $config['plugins'] = array("jqueryui", "ispconfig3_account", "ispconfig3_autoreply", "ispconfig3_autoselect", "ispconfig3_spam", "ispconfig3_fetchmail", "ispconfig3_filter", "ispconfig3_forward", "ispconfig3_wblist");
 ```
 
-## Step 7
+## Step 7: Success
 
 A new tab named "Accounts" should now be visible on your settings page in Roundcube, displaying all plugins enabled in step 6.
 
