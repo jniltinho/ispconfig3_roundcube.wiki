@@ -1,9 +1,10 @@
 ## General
 
-* Roundcube 0.8+
+* Roundcube 1.3+
 * ISPConfig 3.0.5+
 * ISPConfig 3 remote user
-* Git or Subversion
+* Git
+* PHP >= 7.0
 * PHP SOAP extension (on Debian, e.g. `apt install php7.4-soap`)
 
 ## Remote User Permissions
