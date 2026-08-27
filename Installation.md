@@ -2,7 +2,7 @@
 
 - Make sure you are using the latest stable [ISPConfig](https://www.ispconfig.org)
 - Make sure you are using the latest stable [Roundcube](https://roundcube.net)
-- Read and fulfil the prerequisites: [System Requirements](https://github.com/w2c/ispconfig3_roundcube/wiki/System-Requirements)
+- Read and fulfil the prerequisites: [System Requirements](https://github.com/jniltinho/ispconfig3_roundcube/wiki/System-Requirements)
 
 ## Step 2: Configuration of ISPConfig
 
@@ -31,7 +31,7 @@ As a starting point for either option, make sure you are located in the Roundcub
 
 ```bash
 cd plugins
-git clone https://github.com/w2c/ispconfig3_roundcube.git .
+git clone https://github.com/jniltinho/ispconfig3_roundcube.git .
 ```
 
 ### Update via Git
@@ -43,7 +43,7 @@ git pull origin master
 
 ### Install from archive
 
-Download the most recent version from: [https://github.com/w2c/ispconfig3_roundcube/archive/master.zip](https://github.com/w2c/ispconfig3_roundcube/archive/master.zip)  
+Download the most recent version from: [https://github.com/jniltinho/ispconfig3_roundcube/archive/master.zip](https://github.com/jniltinho/ispconfig3_roundcube/archive/master.zip)  
 Extract the content of the `ispconfig3_roundcube-master` folder in the ZIP file to the `plugins` directory of your Roundcube installation.
 
 ## Step 4: First-time setup
@@ -117,4 +117,4 @@ $config['plugins'] = array("jqueryui", "ispconfig3_account", "ispconfig3_autorep
 
 A new tab named "Accounts" should now be visible on your settings page in Roundcube, displaying all plugins enabled in step 6.
 
-PS: If you encounter any issue, look here: [Troubleshooting / FAQ](https://github.com/w2c/ispconfig3_roundcube/wiki/Troubleshooting---FAQ)
+PS: If you encounter any issue, look here: [Troubleshooting / FAQ](https://github.com/jniltinho/ispconfig3_roundcube/wiki/Troubleshooting---FAQ)
